@@ -368,9 +368,16 @@ jobs:
         run: |
           BT=/usr/local/lib/android/sdk/build-tools/${{ env.ANDROID_SIGN_TOOL_VERSION }}
           APK='${{ steps.sign-rustdesk.outputs.signedReleaseFile }}'
-          $BT/aapt2 dump badging "$APK" | grep -E "^package:|^application-label:"
-          $BT/aapt2 dump badging "$APK" | grep -q "package: name='ai.mmind.fernwartung'"
-          $BT/apksigner verify --print-certs "$APK" | grep -E "Signer #1 certificate (DN|SHA-256)"
+          BADGING="$($BT/aapt2 dump badging "$APK")"
+          CERTS="$($BT/apksigner verify --print-certs "$APK")"
+          printf '%s
+' "$BADGING" | grep -E "^package:|^application-label:"
+          printf '%s
+' "$CERTS" | grep -E "Signer #1 certificate (DN|SHA-256)"
+          printf '%s
+' "$BADGING" | grep "package: name='ai.mmind.fernwartung'" > /dev/null
+          printf '%s
+' "$CERTS" | grep -i "ac360f50ec32975e5eae9390fe50862372db80fe92a7e04b34571ec43600535d" > /dev/null
           sha256sum "$APK"
 
       - name: Upload Artifacts
