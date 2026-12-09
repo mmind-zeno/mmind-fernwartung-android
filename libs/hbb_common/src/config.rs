@@ -113,8 +113,9 @@ const CHARS: &[char] = &[
     'm', 'n', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
 ];
 
-pub const RENDEZVOUS_SERVERS: &[&str] = &["rs-ny.rustdesk.com"];
-pub const RS_PUB_KEY: &str = "OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=";
+// MMIND: fester Server und Schlüssel (support.mmind.ai)
+pub const RENDEZVOUS_SERVERS: &[&str] = &["support.mmind.ai"];
+pub const RS_PUB_KEY: &str = "btrsZH082taqkS11jYuTIn7zjtCB1HET26RBC7gm3J0=";
 
 pub const RENDEZVOUS_PORT: i32 = 21116;
 pub const RELAY_PORT: i32 = 21117;

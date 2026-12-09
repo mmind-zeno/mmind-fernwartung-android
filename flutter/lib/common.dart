@@ -4115,8 +4115,9 @@ void earlyAssert() {
 }
 
 void checkUpdate() {
+  // MMIND: keine Update-Hinweise auf die Hersteller-App (anderer Server)
   if (!isWeb) {
-    if (!bind.isCustomClient()) {
+    if (false) {
       platformFFI.registerEventHandler(
           kCheckSoftwareUpdateFinish, kCheckSoftwareUpdateFinish,
           (Map<String, dynamic> evt) async {
