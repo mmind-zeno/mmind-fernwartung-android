@@ -371,7 +371,7 @@ jobs:
           BADGING="$($BT/aapt2 dump badging "$APK")"
           CERTS="$($BT/apksigner verify --print-certs "$APK")"
           echo "$BADGING" | grep -E "^package:|^application-label:"
-          echo "$CERTS" | grep -E "Signer #1 certificate (DN|SHA-256)"
+          echo "$CERTS" | grep -E "certificate (DN|SHA-256)" || echo "$CERTS"
           echo "$BADGING" | grep "package: name='ai.mmind.fernwartung'" > /dev/null
           echo "$CERTS" | grep -i "ac360f50ec32975e5eae9390fe50862372db80fe92a7e04b34571ec43600535d" > /dev/null
           sha256sum "$APK"
